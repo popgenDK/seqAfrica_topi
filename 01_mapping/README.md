@@ -55,23 +55,9 @@ A makefile is provided for running the pipeline for each batch:
 
 The output BAMs, temporary files, and logs are written to ${BATCH}.raw_bams/.
 
-4. Insert size quantiles
-Run the SnakeMake file to collect insert size quantiles:
-
-    make insert_sizes BATCH=batch_1
-   
-The resulting tables are written to ${BATCH}.insert_sizes.tsv.
-
-5. Filtering and SAMTools statistics
+4. Filtering and SAMTools statistics
 Run the SnakeMake file to filter the BAMs and to collect SAMTools statistics:
 
     make filtering BATCH=batch_1
  
 This writes the filtered BAMs and statistics files to ${BATCH}/.
-
-6. Coverage statistics
-Coverage of filtered and retained reads were gathered following filtering:
-
-    make coverage BATCH=batch_1
-     
-The resulting tables are written to ${BATCH}.coverage.tsv.
