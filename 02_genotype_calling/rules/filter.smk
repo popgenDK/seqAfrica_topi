@@ -63,6 +63,27 @@ rule filter_noindels:
         ) 2> {log}
         """
 
+rule filter_missing:
+    """ Filter to retain only sites with no missing genotypes """
+    input:
+        vcf="{path}.bcf.gz",
+    output:
+        vcf="{path}_nomissing.bcf.gz",
+    log:
+        "{path}_nomissing.log",
+    threads: 10
+    shell:
+        """
+        ( \
+            {BCFTOOLS} view \
+                --exclude 'GT[*] = "mis"' \
+                --output-type b \
+                --threads {threads} \
+                {input.vcf} \
+            > {output.vcf} \
+        ) 2> {log}
+        """
+
 rule filter_sites:
     """ Filter to retain only sites in BED file """
     input:
