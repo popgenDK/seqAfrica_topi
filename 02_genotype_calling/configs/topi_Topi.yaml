@@ -1,0 +1,10 @@
+ingroup: topi
+results_subdir: topi_Topi
+ref:
+  name: Topi
+  fa: /maps/projects/rlab/people/mdn487/Topi/referenceFilter/Topi.fasta
+  fai: /maps/projects/rlab/people/mdn487/Topi/referenceFilter/Topi.fasta.fai
+sites: Topi.refGood.depthGood.noExcessHet.bed
+tsv: tsvs/topi_Topi.tsv
+populations:
+tmp_dir: results/topi_Topi/tmp
