@@ -1,0 +1,10 @@
+ingroup: topi
+results_subdir: topi_Goat
+ref:
+  name: Goat
+  fa: /maps/projects/seqafrica/data/mapping/genomes/Goat.fasta
+  fai: /maps/projects/seqafrica/data/mapping/genomes/Goat.fasta.fai
+sites: Goat.siteQC.good.mappable.goodDepth_noExcessHet.bed
+tsv: tsvs/topi_Goat.tsv
+populations:
+tmp_dir: results/topi_Goat/tmp
