@@ -52,7 +52,7 @@ ${BATCH}.qc.main.yaml: ${YAMLFILES}
                 --bams ${BATCH}/*.bam \
                 --close_ref_name "Topi" \
                 --distant_ref_name "Goat" \
-                --perfect_bam_name "DdorUSD_6813"  \
+                --perfect_bam_name "DlunKMM__772"  \
                 --output_yaml "$@" \
                 --outputdir_snk "${BATCH}.qc"
         #        --exclude A B C
