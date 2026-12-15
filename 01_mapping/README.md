@@ -2,14 +2,15 @@
 
 The following describes the commands used to identify/verify adapters, map, and filter BAMs for one or more batches of samples.
 
-Software used
+Software used:
 paleomix, 'pub/2022/africa' branch
 python v3.9.9
 adapterremoval v2.3.2
 bwa v0.7.17
 bwa-mem2 v2.2.1
 samtools v1.11
-Python modules
+
+Python modules:
 coloredlogs
 pysam
 ruamel.yaml
@@ -22,10 +23,7 @@ The YAML configuration files for the paleomix bam command are required not only 
 Initial YAML files were generated as follows:
 
     paleomix bam makefile > project.batch_1.yaml
-    python3 scripts/install/tsv_files_to_yaml.py project.batch_1.tsv >> project.batch_1.yaml
-
-    paleomix bam makefile > project.batch_2.yaml
-    python3 scripts/install/tsv_files_to_yaml.py project.batch_2.tsv >> project.batch_2.yaml
+    python3 install/scripts/tsv_files_to_yaml.py project.batch_1.tsv >> project.batch_1.yaml
 
 The YAML files were tweaked to minimize read filtering and trimming of low quality bases.
 
@@ -41,8 +39,7 @@ BGI reverse: AAGTCGGATCGTAGCCATGTCGTTCTGTGAGCCAAGGAGTTG
 A makefile is provided for running the scripts for each batch:
 
     make adapters BATCH=batch_1
-    make adapters BATCH=batch_2
-
+    
 Individual output files from AdapterRemoval --identify-adapters are written to ${BATCH}.adapters/ and the resulting ${BATCH}.adapters.tsv files contains attemped automatic classifications of adapter sequences, reporting the best match with either BGI or Illumina sequences.
 
 The following adapters were identified and the AdapterRemoval settings --adapter1 and --adapter2 were updated in the YAML files using those sequences:
@@ -62,22 +59,19 @@ The output BAMs, temporary files, and logs are written to ${BATCH}.raw_bams/.
 Run the SnakeMake file to collect insert size quantiles:
 
     make insert_sizes BATCH=batch_1
-    make insert_sizes BATCH=batch_2
-
+   
 The resulting tables are written to ${BATCH}.insert_sizes.tsv.
 
 5. Filtering and SAMTools statistics
 Run the SnakeMake file to filter the BAMs and to collect SAMTools statistics:
 
     make filtering BATCH=batch_1
-    make filtering BATCH=batch_2
-
+ 
 This writes the filtered BAMs and statistics files to ${BATCH}/.
 
 6. Coverage statistics
 Coverage of filtered and retained reads were gathered following filtering:
 
     make coverage BATCH=batch_1
-    make coverage BATCH=batch_2
-   
+     
 The resulting tables are written to ${BATCH}.coverage.tsv.
