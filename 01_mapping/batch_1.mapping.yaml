@@ -1,0 +1,404 @@
+# -*- mode: Yaml; -*-
+# Default options.
+# Can also be specific for a set of samples, libraries, and lanes,
+# by including the "Options" hierarchy at the same level as those
+# samples, libraries, or lanes below.
+Options:
+  # Sequencing platform, see SAM/BAM reference for valid values
+  Platform: Illumina
+  # Quality offset for Phred scores, either 33 (Sanger/Illumina 1.8+)
+  # or 64 (Illumina 1.3+ / 1.5+). For Bowtie2 it is also possible to
+  # specify 'Solexa', to handle reads on the Solexa scale. This is
+  # used during adapter-trimming and sequence alignment
+  QualityOffset: 33
+
+  # Settings for trimming of reads, see AdapterRemoval man-page
+  AdapterRemoval:
+     # Set and uncomment to override defaults adapter sequences
+     --adapter1: TODO
+     --adapter2: TODO
+     # Some BAM pipeline defaults differ from AR defaults;
+     # To override, change these value(s):
+     --mm: 3
+     --minlength: 1
+     # Extra features enabled by default; change 'yes' to 'no' to disable
+     --collapse:
+     --collapse-conservatively:
+
+  # Settings for aligners supported by the pipeline
+  Aligners:
+    # Choice of aligner software to use, either "BWA" or "Bowtie2"
+    Program: BWA
+
+    # Settings for mappings performed using BWA
+    BWA:
+      # One of "backtrack", "bwasw", or "mem"; see the BWA documentation
+      # for a description of each algorithm (defaults to 'backtrack')
+      Algorithm: mem
+      # Filter aligned reads with a mapping quality (Phred) below this value
+      MinQuality: 0
+      # Filter reads that did not map to the reference sequence
+      FilterUnmappedReads: no
+      # May be disabled ("no") for aDNA alignments with the 'aln' algorithm.
+      # Post-mortem damage localizes to the seed region, which BWA expects to
+      # have few errors (sets "-l"). See http://pmid.us/22574660
+      UseSeed: yes
+      # Additional command-line options may be specified below. For 'backtrack' these
+      # are applied to the "bwa aln". See Bowtie2 for more examples.
+#      -n: 0.04
+
+  # Command-line options for mapDamage; use long-form options(--length not -l):
+  mapDamage:
+    # By default, the pipeline will downsample the input to 100k hits
+    # when running mapDamage; remove to use all hits
+    --downsample: 100000
+
+  # Set to 'yes' exclude a type of trimmed reads from alignment / analysis;
+  # possible read-types reflect the output of AdapterRemoval
+  ExcludeReads:
+    # Exclude single-end reads (yes / no)?
+    Single: no
+    # Exclude non-collapsed paired-end reads (yes / no)?
+    Paired: no
+    # Exclude paired-end reads for which the mate was discarded (yes / no)?
+    Singleton: no
+    # Exclude overlapping paired-ended reads collapsed into a single sequence
+    # by AdapterRemoval (yes / no)?
+    Collapsed: no
+    # Like 'Collapsed', but only for collapsed reads truncated due to the
+    # presence of ambiguous or low quality bases at read termini (yes / no).
+    CollapsedTruncated: no
+
+  # Optional steps to perform during processing.
+  Features:
+    # If set to 'filter', PCR duplicates are removed from the output files; if set to
+    # 'mark', PCR duplicates are flagged with bit 0x400, and not removed from the
+    # output files; if set to 'no', the reads are assumed to not have been amplified.
+    PCRDuplicates: mark
+    # Set to 'no' to disable mapDamage; set to 'plots' to build basic mapDamage plots;
+    # set to 'model' to build plots and post-mortem damage models; and set to 'rescale'
+    # to build plots, models, and BAMs with rescaled quality scores. All analyses are
+    # carried out per library.
+    mapDamage: no
+    # Generate coverage information for the final BAM and for each 'RegionsOfInterest'
+    # specified in 'Prefixes' (yes / no).
+    Coverage: no
+    # Generate histograms of number of sites with a given read-depth, from 0 to 200,
+    # for each BAM and for each 'RegionsOfInterest' specified in 'Prefixes' (yes / no).
+    Depths: no
+    # Generate summary table for each target (yes / no)
+    Summary: no
+
+Genomes:
+  Goat:
+    Path: genomes/Goat.fasta
+  Topi:
+    Path: genomes/GCA_006408505.1_CTB_genomic.fna
+
+StandardBGI:
+  Options:
+    AdapterRemoval:
+     --adapter1: AAGTCGGAGGCCAAGCGGTCTTAGGAAGACAA
+     --adapter2: AAGTCGGATCGTAGCCATGTCGTTCTGTGAGCCAAGGAGTTG
+
+  "DlunBCh_2230":
+    "Library1":
+      "FP100002214TR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210126_SEQ023_FP100002214TR_L01_SP2101080316/FP100002214TR_L01_570_{Pair}.fq.gz"
+
+  "DlunBCh_2231":
+    "Library1":
+      "FP100002214TR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210126_SEQ023_FP100002214TR_L01_SP2101080317/FP100002214TR_L01_571_{Pair}.fq.gz"
+
+  "DlunBCh_2232":
+    "Library1":
+      "FP100002214TR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210126_SEQ023_FP100002214TR_L01_SP2101080318/FP100002214TR_L01_572_{Pair}.fq.gz"
+
+  "DlunBCh_2236":
+    "Library1":
+      "FP100002214TR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210126_SEQ023_FP100002214TR_L01_SP2101080319/FP100002214TR_L01_573_{Pair}.fq.gz"
+
+  "DlunBCh_2237":
+    "Library1":
+      "FP100002214TR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210126_SEQ023_FP100002214TR_L01_SP2101080320/FP100002214TR_L01_574_{Pair}.fq.gz"
+
+"DlunBCh_2239":
+    "Library1":
+      "FP100002214TR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210126_SEQ023_FP100002214TR_L01_SP2101080321/FP100002214TR_L01_575_{Pair}.fq.gz"
+
+  "DlunBCh_2240":
+    "Library1":
+      "FP100002214TR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210126_SEQ023_FP100002214TR_L01_SP2101080322/FP100002214TR_L01_576_{Pair}.fq.gz"
+
+  "DlunBOK_2247":
+    "Library1":
+      "FP100002214TR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210126_SEQ023_FP100002214TR_L01_SP2101080323/FP100002214TR_L01_577_{Pair}.fq.gz"
+
+  "DlunBOS_1974":
+    "Library1":
+      "FP100002214TR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210126_SEQ023_FP100002214TR_L01_SP2101080324/FP100002214TR_L01_578_{Pair}.fq.gz"
+
+  "DlunBOS_2010":
+    "Library1":
+      "FP100002214TR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210126_SEQ023_FP100002214TR_L01_SP2101080325/FP100002214TR_L01_579_{Pair}.fq.gz"
+
+  "DlunBOS_2037":
+    "Library1":
+      "FP100002214TR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210126_SEQ023_FP100002214TR_L01_SP2101080326/FP100002214TR_L01_580_{Pair}.fq.gz"
+
+  "DlunEGG_9301":
+    "Library1":
+      "FP100002214TR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210126_SEQ023_FP100002214TR_L01_SP2101080340/FP100002214TR_L01_594_{Pair}.fq.gz"
+
+  "DlunEGG_9302":
+    "Library1":
+      "FP100002214TR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210126_SEQ023_FP100002214TR_L01_SP2101080341/FP100002214TR_L01_595_{Pair}.fq.gz"
+
+  "DlunEMa_9054":
+    "Library1":
+      "FP200000263TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210123_SEQ041_FP200000263TL_L01_SP2101080327/FP200000263TL_L01_581_{Pair}.fq.gz"
+
+  "DlunENJ_9300":
+    "Library1":
+      "FP100001995BR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210210_SEQ011_FP100001995BR_L01_SP2101080342/FP100001995BR_L01_596_{Pair}.fq.gz"
+
+  "DlunEOm_9055":
+    "Library1":
+      "FP200000263TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210123_SEQ041_FP200000263TL_L01_SP2101080328/FP200000263TL_L01_582_{Pair}.fq.gz"
+
+  "DlunGha_9201":
+    "Library1":
+      "FP100002254TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk3/210223_SEQ011_FP100002254TL_L01_SP2101280029/FP100002254TL_L01_69_{Pair}.fq.gz"
+
+  "DlunKMM__771":
+    "Library1":
+      "FP100002254TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk3/210223_SEQ011_FP100002254TL_L01_SP2101280030/FP100002254TL_L01_70_{Pair}.fq.gz"
+
+  "DlunKMM__772":
+    "Library1":
+      "FP200000264TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk4/210123_SEQ043_FP200000264TL_L01_SP2101080329/FP200000264TL_L01_583_{Pair}.fq.gz"
+
+  "DlunKMM__773":
+    "Library1":
+      "FP200000263TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210123_SEQ041_FP200000263TL_L01_SP2101080330/FP200000263TL_L01_584_{Pair}.fq.gz"
+
+  "DlunKMM__774":
+    "Library1":
+      "FP200000264TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk4/210123_SEQ043_FP200000264TL_L01_SP2101080331/FP200000264TL_L01_585_{Pair}.fq.gz"
+
+  "DlunKMM__775":
+    "Library1":
+      "FP200000263TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210123_SEQ041_FP200000263TL_L01_SP2101080332/FP200000263TL_L01_586_{Pair}.fq.gz"
+
+  "DlunKMM__776":
+    "Library1":
+      "FP100002254TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk3/210223_SEQ011_FP100002254TL_L01_SP2101280031/FP100002254TL_L01_71_{Pair}.fq.gz"
+
+  "DlunKMM__777":
+    "Library1":
+      "FP100002254TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk3/210223_SEQ011_FP100002254TL_L01_SP2101280032/FP100002254TL_L01_72_{Pair}.fq.gz"
+
+  "DlunKMM__778":
+    "Library1":
+      "FP200000263TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210123_SEQ041_FP200000263TL_L01_SP2101080333/FP200000263TL_L01_587_{Pair}.fq.gz"
+
+  "DlunKMM__779":
+    "Library1":
+      "FP200000264TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk4/210123_SEQ043_FP200000264TL_L01_SP2101080334/FP200000264TL_L01_588_{Pair}.fq.gz"
+
+  "DlunKMM__780":
+    "Library1":
+      "FP100002214TR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210126_SEQ023_FP100002214TR_L01_SP2101080335/FP100002214TR_L01_589_{Pair}.fq.gz"
+
+  "DlunKMM__781":
+    "Library1":
+      "FP100002253TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk3/210224_SEQ023_FP100002253TL_L01_SP2101280033/FP100002253TL_L01_73_{Pair}.fq.gz"
+
+  "DlunKMM__782":
+    "Library1":
+      "FP100002253TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk3/210224_SEQ023_FP100002253TL_L01_SP2101280034/FP100002253TL_L01_74_{Pair}.fq.gz"
+
+  "DlunKMM__783":
+    "Library1":
+      "FP100002253TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk3/210224_SEQ023_FP100002253TL_L01_SP2101280035/FP100002253TL_L01_75_{Pair}.fq.gz"
+
+  "DlunKMM__784":
+    "Library1":
+      "FP100002214TR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210126_SEQ023_FP100002214TR_L01_SP2101080336/FP100002214TR_L01_590_{Pair}.fq.gz"
+
+  "DlunKMM__785":
+    "Library1":
+      "FP100002214TR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210126_SEQ023_FP100002214TR_L01_SP2101080337/FP100002214TR_L01_591_{Pair}.fq.gz"
+
+  "DlunKMM__791":
+    "Library1":
+      "FP100002214TR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210126_SEQ023_FP100002214TR_L01_SP2101080339/FP100002214TR_L01_593_{Pair}.fq.gz"
+
+  "DlunKTa_8912":
+    "Library1":
+      "FP100002253TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk3/210224_SEQ023_FP100002253TL_L01_SP2101280036/FP100002253TL_L01_76_{Pair}.fq.gz"
+
+  "DlunTKi_3333":
+    "Library1":
+      "FP100002253TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk3/210224_SEQ023_FP100002253TL_L01_SP2101280039/FP100002253TL_L01_79_{Pair}.fq.gz"
+
+  "DlunTKi_4137":
+    "Library1":
+      "FP100002253TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk3/210224_SEQ023_FP100002253TL_L01_SP2101280040/FP100002253TL_L01_80_{Pair}.fq.gz"
+
+  "DlunTKi_4138":
+    "Library1":
+      "FP200000264TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk4/210123_SEQ043_FP200000264TL_L01_SP2101080343/FP200000264TL_L01_501_{Pair}.fq.gz"
+
+  "DlunTKi_4139":
+    "Library1":
+      "FP200000264TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk4/210123_SEQ043_FP200000264TL_L01_SP2101080344/FP200000264TL_L01_502_{Pair}.fq.gz"
+
+  "DlunTKi_5612":
+    "Library1":
+      "FP100002290BR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk3/210306_SEQ024_FP100002290BR_L01_SP2101280041/FP100002290BR_L01_81_{Pair}.fq.gz"
+
+  "DlunTUE_3539":
+    "Library1":
+      "FP100002002BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210218_SEQ014_FP100002002BL_L01_SP2101280059/FP100002002BL_L01_99_{Pair}.fq.gz"
+
+  "DlunTUE_3540":
+    "Library1":
+      "FP200000259BR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk4/210127_SEQ044_FP200000259BR_L01_SP2101080349/FP200000259BR_L01_507_{Pair}.fq.gz"
+
+  "DlunTUE_3840":
+    "Library1":
+      "FP100002002BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210218_SEQ014_FP100002002BL_L01_SP2101280060/FP100002002BL_L01_100_{Pair}.fq.gz"
+
+  "DlunTUE_4145":
+    "Library1":
+      "FP200000259BR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk4/210127_SEQ044_FP200000259BR_L01_SP2101080350/FP200000259BR_L01_508_{Pair}.fq.gz"
+
+  "DlunTUW_3547":
+    "Library1":
+      "FP100002002BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210218_SEQ014_FP100002002BL_L01_SP2101280062/FP100002002BL_L01_102_{Pair}.fq.gz"
+
+  "DlunTUW_3841":
+    "Library1":
+      "FP100002002BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210218_SEQ014_FP100002002BL_L01_SP2101280061/FP100002002BL_L01_101_{Pair}.fq.gz"
+
+  "DlunTUg_3327":
+    "Library1":
+      "FP200000264TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk4/210123_SEQ043_FP200000264TL_L01_SP2101080345/FP200000264TL_L01_503_{Pair}.fq.gz"
+
+  "DlunTUg_3328":
+    "Library1":
+      "FP100002001BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210219_SEQ014_FP100002001BL_L01_SP2101280043/FP100002001BL_L01_83_{Pair}.fq.gz"
+
+  "DlunTUg_3329":
+    "Library1":
+      "FP200000264TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk4/210123_SEQ043_FP200000264TL_L01_SP2101080346/FP200000264TL_L01_504_{Pair}.fq.gz"
+
+  "DlunTUg_4143":
+    "Library1":
+      "FP200000263TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210123_SEQ041_FP200000263TL_L01_SP2101080347/FP200000263TL_L01_505_{Pair}.fq.gz"
+
+  "DlunTUg_5208":
+    "Library1":
+      "FP100002001BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210219_SEQ014_FP100002001BL_L01_SP2101280044/FP100002001BL_L01_84_{Pair}.fq.gz"
+
+  "DlunTUg_5237":
+    "Library1":
+      "FP100002001BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210219_SEQ014_FP100002001BL_L01_SP2101280045/FP100002001BL_L01_85_{Pair}.fq.gz"
+
+  "DlunTUg_5238":
+    "Library1":
+      "FP100002001BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210219_SEQ014_FP100002001BL_L01_SP2101280046/FP100002001BL_L01_86_{Pair}.fq.gz"
+
+  "DlunTUg_5605":
+    "Library1":
+      "FP100002001BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210219_SEQ014_FP100002001BL_L01_SP2101280047/FP100002001BL_L01_87_{Pair}.fq.gz"
+
+  "DlunTUg_5607":
+    "Library1":
+      "FP100002001BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210219_SEQ014_FP100002001BL_L01_SP2101280049/FP100002001BL_L01_89_{Pair}.fq.gz"
+
+  "DlunTUg_5608":
+    "Library1":
+      "FP100002001BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210219_SEQ014_FP100002001BL_L01_SP2101280050/FP100002001BL_L01_90_{Pair}.fq.gz"
+
+  "DlunTUg_5609":
+    "Library1":
+      "FP100002001BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210219_SEQ014_FP100002001BL_L01_SP2101280051/FP100002001BL_L01_91_{Pair}.fq.gz"
+
+  "DlunTUg_5610":
+    "Library1":
+      "FP100002001BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210219_SEQ014_FP100002001BL_L01_SP2101280052/FP100002001BL_L01_92_{Pair}.fq.gz"
+
+  "DlunTUg_8815":
+    "Library1":
+      "FP100002001BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210219_SEQ014_FP100002001BL_L01_SP2101280053/FP100002001BL_L01_93_{Pair}.fq.gz"
+
+  "DlunTUg_8816":
+    "Library1":
+      "FP100002001BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210219_SEQ014_FP100002001BL_L01_SP2101280054/FP100002001BL_L01_94_{Pair}.fq.gz"
+
+  "DlunTUg_8817":
+    "Library1":
+      "FP100002001BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210219_SEQ014_FP100002001BL_L01_SP2101280055/FP100002001BL_L01_95_{Pair}.fq.gz"
+
+  "DlunTUg_8818":
+    "Library1":
+      "FP100002001BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210219_SEQ014_FP100002001BL_L01_SP2101280056/FP100002001BL_L01_96_{Pair}.fq.gz"
+
+  "DlunTUg_8820":
+    "Library1":
+      "FP100002002BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210218_SEQ014_FP100002002BL_L01_SP2101280057/FP100002002BL_L01_97_{Pair}.fq.gz"
+
+  "DlunTUg_8822":
+    "Library1":
+      "FP100002002BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210218_SEQ014_FP100002002BL_L01_SP2101280058/FP100002002BL_L01_98_{Pair}.fq.gz"
+
+  "DlunUIs_3469":
+    "Library1":
+      "FP200000259BR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk4/210127_SEQ044_FP200000259BR_L01_SP2101080352/FP200000259BR_L01_510_{Pair}.fq.gz"
+
+  "DlunUIs_4750":
+    "Library1":
+      "FP200000259BR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk4/210127_SEQ044_FP200000259BR_L01_SP2101080351/FP200000259BR_L01_509_{Pair}.fq.gz"
+
+  "DlunZBa_2522":
+    "Library1":
+      "FP100002002BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210218_SEQ014_FP100002002BL_L01_SP2101280063/FP100002002BL_L01_103_{Pair}.fq.gz"
+
+  "DlunZBa_2550":
+    "Library1":
+      "FP100002002BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk1/210218_SEQ014_FP100002002BL_L01_SP2101280064/FP100002002BL_L01_104_{Pair}.fq.gz"
+
+  "DlunZBa_6086":
+    "Library1":
+      "FP100001989BR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk3/210301_SEQ022_FP100001989BR_L01_SP2101280065/FP100001989BR_L01_121_{Pair}.fq.gz"
+
+  "DlunKMM__789":
+    "Library1":
+      "FP100002214TR_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210126_SEQ023_FP100002214TR_L01_SP2101080338/FP100002214TR_L01_592_{Pair}.fq.gz"
+
+  "DlunTUg_4144":
+    "Library1":
+      "FP200000263TL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk2/210123_SEQ041_FP200000263TL_L01_SP2101080348/FP200000263TL_L01_506_{Pair}.fq.gz"
+
+WeirdBGI:
+  Options:
+    AdapterRemoval:
+      # The forward adapter sequence appears to start with a random base, so an N is added
+      --adapter1: NAAGTCGGAGGCCAAGCGGTCTTAGGAAGACAA
+      --adapter2: AAGTCGGATCGTAGCCATGTCGTTCTGTGAGCCAAGGAGTTG
+
+  "DlunTKi_8212":
+    "Library1":
+      "FP100001997BL_L01": "/maps/projects/seqafrica/scratch/rawfastq/jbod1/seqAfrica/raw/disk3/210228_SEQ021_FP100001997BL_L01_SP2101280042/FP100001997BL_L01_82_{Pair}.fq.gz"
+
+StandardIllumina:
+  Options:
+    AdapterRemoval:
+     --adapter1: AGATCGGAAGAGCACACGTCTGAACTCCAGTCA
+     --adapter2: AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT
+
+  "SRR11428427":
+      "Library1":
+        "Lane1": "/maps/projects/seqafrica/scratch/rawfastq/sra/PRJNA399375/SRR11428427_{Pair}.fastq.gz"
+
