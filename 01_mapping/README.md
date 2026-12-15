@@ -3,21 +3,22 @@
 The following describes the commands used to identify/verify adapters, map, and filter BAMs for one or more batches of samples.
 
 Software used:
-paleomix, 'pub/2022/africa' branch
-python v3.9.9
-adapterremoval v2.3.2
-bwa v0.7.17
-bwa-mem2 v2.2.1
-samtools v1.11
+- paleomix, 'pub/2022/africa' branch
+- python v3.9.9
+- adapterremoval v2.3.2
+- bwa v0.7.17
+- bwa-mem2 v2.2.1
+- samtools v1.11
 
 Python modules:
-coloredlogs
-pysam
-ruamel.yaml
+- coloredlogs
+- pysam
+- ruamel.yaml
 
 See install/scripts.requirements.txt for exact module versions used.
 
 1. Construction of paleomix bam YAML files
+
 The YAML configuration files for the paleomix bam command are required not only for running the mapping pipeline, but are also used by the adapter identification step to locate PE FASTQ files.
 
 Initial YAML files were generated as follows:
@@ -28,6 +29,7 @@ Initial YAML files were generated as follows:
 The YAML files were tweaked to minimize read filtering and trimming of low quality bases.
 
 2. Identification of adapters
+
 To ensure that the correct adapter sequences were trimmed from all samples, AdapterRemoval --identify-adapters was run on all PE reads and the output was compared with the recommended BGI or Illumina adapters sequences for trimming:
 
 Illumina forward: AGATCGGAAGAGCACACGTCTGAACTCCAGTCA
@@ -47,6 +49,7 @@ The following adapters were identified and the AdapterRemoval settings --adapter
 Batch 1: Standard Illumina adapters.
 
 3. Read mapping
+
 Read mapping was performed using a development version of PALEOMIX. Minimal filtering is performed during this run (see above), with the final BAM file containing all input reads (some pairs of which may be merged into a single sequence), except for empty reads.
 
 A makefile is provided for running the pipeline for each batch:
