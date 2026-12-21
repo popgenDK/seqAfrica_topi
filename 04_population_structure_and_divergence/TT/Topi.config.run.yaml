@@ -1,0 +1,121 @@
+outmain: "results_1e-8"
+scriptsdir: "scripts"
+mu: 1.46e-8
+g: 6
+bcf: "/maps/projects/rlab/people/mdn487/Topi/gt/results/topiBlesbok_Goat/vcf/Joint_topi_outgroup_sites_nomultiallelics_noindels.bcf.gz"
+
+outgroups:
+  - CGnoNaC_2628
+  - CTauKeW__649
+  - ABusKeC_600
+
+  do_tt:
+ Botswana-Kenya:
+  - DlunBCh_2239
+  - DlunKMM__772
+ Botswana-TanzaniaUgalla:
+  - DlunBCh_2239
+  - DlunTUg_3329
+ Botswana-TanzaniaKigosi:
+  - DlunBCh_2239
+  - DlunTKi_4138
+ Botswana-Uganda:
+  - DlunBCh_2239
+  - DlunUIs_4750
+ Botswana-Zambia:
+  - DlunBCh_2239
+  - DlunZBa_6086
+ Botswana-KenyaCoast:
+  - DlunBCh_2239
+  - DlunKTa_8912
+ Botswana-EthiopiaSW:
+  - DlunBCh_2239
+  - DlunEMa_9054
+ Botswana-EthiopiaW:
+  - DlunBCh_2239
+  - DlunENJ_9300
+ Zambia-Kenya:
+  - DlunZBa_6086
+  - DlunKMM__772
+ Zambia-TanzaniaUgalla:
+  - DlunZBa_6086
+  - DlunTUg_3329
+ Zambia-TanzaniaKigosi:
+  - DlunZBa_6086
+  - DlunTKi_4138
+ Zambia-Uganda:
+  - DlunZBa_6086
+  - DlunUIs_4750
+Zambia-KenyaCoast:
+  - DlunZBa_6086
+  - DlunKTa_8912
+ Zambia-EthiopiaSW:
+  - DlunZBa_6086
+  - DlunEMa_9054
+ Zambia-EthiopiaW:
+  - DlunZBa_6086
+  - DlunENJ_9300
+ Kenya-TanzaniaUgalla:
+  - DlunKMM__772
+  - DlunTUg_3329
+ Kenya-TanzaniaKigosi:
+  - DlunKMM__772
+  - DlunTKi_4138
+ Kenya-Uganda:
+  - DlunKMM__772
+  - DlunUIs_4750
+ Kenya-KenyaCoast:
+  - DlunKMM__772
+  - DlunKTa_8912
+ Kenya-EthiopiaSW:
+  - DlunKMM__772
+  - DlunEMa_9054
+ Kenya-EthiopiaW:
+  - DlunKMM__772
+  - DlunENJ_9300
+ TanzaniaUgalla-TanzaniaKigosi:
+  - DlunKMM__772
+  - DlunTKi_4138
+ TanzaniaUgalla-EthiopiaSW:
+  - DlunTUg_3329
+  - DlunEMa_9054
+ TanzaniaUgalla-KenyaCoast:
+  - DlunTUg_3329
+  - DlunKTa_8912
+TanzaniaUgalla-EthiopiaW:
+  - DlunTUg_3329
+  - DlunENJ_9300
+ TanzaniaUgalla-Uganda:
+  - DlunTUg_3329
+  - DlunENJ_9300
+ TanzaniaKigosi-EthiopiaSW:
+  - DlunTKi_4138
+  - DlunEMa_9054
+ TanzaniaKigosi-EthiopiaW:
+  - DlunTKi_4138
+  - DlunENJ_9300
+ TanzaniaKigosi-KenyaCoast:
+  - DlunTKi_4138
+  - DlunKTa_8912
+ TanzaniaKigosi-Uganda:
+  - DlunTKi_4138
+  - DlunUIs_4750
+ Uganda-EthiopiaW:
+  - DlunUIs_4750
+  - DlunENJ_9300
+ Uganda-EthiopiaSW:
+  - DlunUIs_4750
+  - DlunEMa_9054
+ Uganda-KenyaCoast:
+  - DlunUIs_4750
+  - DlunKTa_8912
+ EthiopiaW-KenyaCoast:
+  - DlunENJ_9300
+  - DlunKTa_8912
+ EthiopiaSW-KenyaCoast:
+  - DlunEMa_9054
+  - DlunKTa_8912
+ EthiopiaW-EthiopiaSW:
+  - DlunENJ_9300
+  - DlunEMa_9054
+  
