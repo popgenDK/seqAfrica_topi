@@ -1,0 +1,16 @@
+bcf: /maps/projects/rlab/people/mdn487/Topi/gt/results/topiBlesbok_Goat/vcf/Goat_topi_variable_nomultiallelics_noindels_polymorphic.bcf.gz 
+outmain: "results"
+scriptsdir: "scripts"
+chroms: Goat_chr.txt
+ref: /maps/projects/seqafrica/data/mapping/genomes/Goat.fasta 
+params:
+ pcangsd:
+  e:
+   - 0
+   - 4
+   - 5
+ filter:
+  minF: -0.9
+  w: 10000
+  lrt: 24
+keepinds: topi_keep.txt 
