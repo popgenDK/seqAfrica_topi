@@ -1,0 +1,7 @@
+outmain: depthFilter_topiClean_Goat
+allbed: /maps/projects/rlab/people/mdn487/Topi/depth/Goat_autosomes.bed 
+bcf: /maps/projects/rlab/people/mdn487/Topi/gt/results/topiBlesbok_Goat/vcf/Goat_topi.bcf.gz
+scriptsdir: scripts
+thresholds:
+ min: 844 
+ max: 1464
