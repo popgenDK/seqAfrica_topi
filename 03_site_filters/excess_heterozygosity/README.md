@@ -1,4 +1,4 @@
-# How to use this script
+# Excess heterozygosity filter based on genotype calls
 
 The excess heterozygosity filter is made from genotypes in plink format that will later ran with `pcangsd` to get `-inbreeding_sites` (inbreeding coefficient per site) and use that to identify sites with significant excess heterozygosity, then remove regions around these sites. It creates `good.bed` and `bad.bed`, with regions not showing excess heterozygosity and showing it, respectively. It also make some plots of how the sites looks locally and a PCA.
 
