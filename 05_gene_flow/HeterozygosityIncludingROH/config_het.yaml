@@ -1,0 +1,187 @@
+HET_DIR: /maps/projects/bos/apps/psmc
+BCFTOOLS: /opt/software/bcftools/1.21/bin/bcftools
+VCFUTILS: /opt/software/bcftools/1.21/bin/vcfutils.pl
+ALLELE_SUPPORT: 2
+MIN_MQ: 30
+MIN_BQ: 25
+OUTDIR: results_mq30_bq25
+REF: '/maps/projects/seqafrica/scratch/mapping/genomes/Goat.fasta'
+GOODBED: '/maps/projects/seqafrica/people/mdn487/Topi/goatBased/Goat.siteQC.good.mappable.goodDepth.noExcessHet.bed'
+SAMPLES:
+  DlunBCh_2230: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunBCh_2230.Goat.bam
+  DlunBCh_2231: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunBCh_2231.Goat.bam
+  DlunBCh_2232: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunBCh_2232.Goat.bam
+  DlunBCh_2236: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunBCh_2236.Goat.bam
+  DlunBCh_2237: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunBCh_2237.Goat.bam
+  DlunBCh_2239: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunBCh_2239.Goat.bam
+  DlunBCh_2240: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunBCh_2240.Goat.bam
+  DlunBOK_2247: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunBOK_2247.Goat.bam
+  DlunBOS_1974: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunBOS_1974.Goat.bam
+  DlunBOS_2010: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunBOS_2010.Goat.bam
+  DlunBOS_2037: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunBOS_2037.Goat.bam
+  DlunEGG_9301: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunEGG_9301.Goat.bam
+  DlunEGG_9302: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunEGG_9302.Goat.bam
+  DlunEMa_9054: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunEMa_9054.Goat.bam
+  DlunENJ_9300: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunENJ_9300.Goat.bam
+  DlunEOm_9055: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunEOm_9055.Goat.bam
+  DlunKMM__771: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunKMM__771.Goat.bam
+  DlunKMM__772: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunKMM__772.Goat.bam
+  DlunKMM__773: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunKMM__773.Goat.bam
+  DlunKMM__774: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunKMM__774.Goat.bam
+  DlunKMM__775: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunKMM__775.Goat.bam
+  DlunKMM__776: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunKMM__776.Goat.bam
+  DlunKMM__778: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunKMM__778.Goat.bam
+  DlunKMM__779: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunKMM__779.Goat.bam
+  DlunKMM__780: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunKMM__780.Goat.bam
+  DlunKMM__781: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunKMM__781.Goat.bam
+  DlunKMM__782: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunKMM__782.Goat.bam
+  DlunKMM__784: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunKMM__784.Goat.bam
+  DlunKMM__785: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunKMM__785.Goat.bam
+  DlunKMM__789: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunKMM__789.Goat.bam
+  DlunKMM__791: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunKMM__791.Goat.bam
+  DlunTKi_4137: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunTKi_4137.Goat.bam
+  DlunTKi_4138: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunTKi_4138.Goat.bam
+  DlunTUE_3540: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunTUE_3540.Goat.bam
+  DlunTUE_4145: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunTUE_4145.Goat.bam
+  DlunTUg_3327: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunTUg_3327.Goat.bam
+  DlunTUg_3329: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunTUg_3329.Goat.bam
+  DlunTUg_4143: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunTUg_4143.Goat.bam
+  DlunTUg_4144: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunTUg_4144.Goat.bam
+  DlunTUg_5237: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunTUg_5237.Goat.bam
+  DlunTUg_5607_5610_merged: /maps/projects/rlab/people/mdn487/Topi/input/DlunTUg_5607_5610_merged.Goat.bam
+  DlunUIs_3469: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunUIs_3469.Goat.bam
+  DlunUIs_4750: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunUIs_4750.Goat.bam
+  DlunZBa_6086: /maps/projects/seqafrica/data/mapping/topi/batch_1/DlunZBa_6086.Goat.bam
+DEPTHS:
+  DlunBCh_2230:
+  - 10
+  - 36
+  DlunBCh_2231:
+  - 10
+  - 36
+  DlunBCh_2232:
+  - 10
+  - 35
+  DlunBCh_2236:
+  - 10
+  - 35
+  DlunBCh_2237:
+  - 10
+  - 36
+  DlunBCh_2239:
+  - 10
+  - 37
+  DlunBCh_2240:
+  - 10
+  - 36
+  DlunBOK_2247:
+  - 10
+  - 35
+  DlunBOS_1974:
+  - 10
+  - 36
+  DlunBOS_2010:
+  - 10
+  - 34
+  DlunBOS_2037:
+  - 10
+  - 35
+  DlunEGG_9301:
+  - 10
+  - 34  
+  DlunEGG_9302:
+  - 10
+  - 34
+  DlunEMa_9054:
+  - 10
+  - 36
+  DlunENJ_9300:
+  - 10
+  - 35
+  DlunEOm_9055:
+  - 10
+  - 35
+  DlunKMM__771:
+  - 10
+  - 31
+  DlunKMM__772:
+  - 10
+  - 37
+  DlunKMM__773:
+  - 10
+  - 34
+  DlunKMM__774:
+  - 10
+  - 37
+  DlunKMM__775:
+  - 10
+  - 35
+  DlunKMM__776:
+  - 10
+  - 30
+  DlunKMM__778:
+  - 10
+  - 35
+  DlunKMM__779:
+  - 10
+  - 34
+DlunKMM__780:
+  - 10
+  - 34
+  DlunKMM__781:
+  - 10
+  - 30
+  DlunKMM__782:
+  - 10
+  - 31
+  DlunKMM__784:
+  - 10
+  - 34
+  DlunKMM__785:
+  - 10
+  - 33
+  DlunKMM__789:
+  - 10
+  - 35
+  DlunKMM__791:
+  - 10
+  - 35
+  DlunTKi_4137:
+  - 10
+  - 32
+  DlunTKi_4138:
+  - 10
+  - 32
+  DlunTUE_3540:
+  - 10
+  - 33
+  DlunTUE_4145:
+  - 10
+  - 35
+  DlunTUg_3327:
+  - 10
+  - 32
+  DlunTUg_3329:
+  - 10
+  - 34
+  DlunTUg_4143:
+  - 10
+  - 33
+  DlunTUg_4144:
+  - 10
+  - 35
+  DlunTUg_5237:
+  - 10
+  - 30
+  DlunTUg_5607_5610_merged:
+  - 10
+  - 55
+  DlunUIs_3469:
+  - 10
+  - 31
+  DlunUIs_4750:
+  - 10
+  - 34
+  DlunZBa_6086:
+  - 10
+  - 32
