@@ -1,0 +1,116 @@
+#!/usr/bin/python3
+
+import os
+from pathlib import Path
+# https://github.com/lh3/psmc
+
+def add_ext(path, *args, sep=".", t=Path):
+    p = str(path)
+    for x in args:
+        p = p + sep + x
+    return t(p)
+
+CURR_DIR = os.getcwd()
+
+PSMC_PLOT = os.path.join(CURR_DIR, "plot_psmc.R")
+
+VCFUTILS=config["VCFUTILS"] ## "/home/krishang/software/bcftools/bcftools-1.9/bin/vcfutils.pl"
+BCFTOOLS=config["BCFTOOLS"] ## "/home/krishang/software/bcftools/bcftools-1.9/bin/bcftools"
+
+FA=config["REF"] ## "/home/leopard/users/krishang/mapping_cat/refs/Felis_catus.Felis_catus_9.0.dna_sm.toplevel.fa"
+MIN_MQ=config["MIN_MQ"]
+MIN_BQ=config["MIN_BQ"] ## 30
+ALLELE_SUP = config["ALLELE_SUPPORT"]
+
+BAMS = config["SAMPLES"]
+DEPTHS = config["DEPTHS"]
+BED=config["GOODBED"]
+
+OUTMAIN = Path(config["OUTDIR"])
+OD_VCF = OUTMAIN / "vcf" / "{sample}"
+
+wildcard_constraints:
+    sample = "|".join(BAMS.keys()),
+
+rule all:
+    input:
+        expand(add_ext(OD_PSMCOUT, "psmc", t=str), sample=BAMS.keys()),
+        add_ext(OD_PLOT, "png"),
+        OUTMAIN / "heterozygosity.txt",
+
+rule get_het:
+    input:
+       OUTMAIN / "heterozygosity.txt"
+
+
+rule gen_bcftools_genome_wide:
+    input:
+        bam=lambda wildcards : BAMS[wildcards.sample],
+        bed=lambda wildcards : BED[wildcards.sample]
+    output:
+        temp(add_ext(OD_VCF, "bcf.gz"))
+    threads: 2
+    shell:
+        "{BCFTOOLS} mpileup --threads {threads} --full-BAQ -T {input.bed} -Q {MIN_BQ}  -q {MIN_MQ} "
+        " -O u --fasta-ref {FA} --per-sample-mF "
+        "-a FORMAT/AD,FORMAT/DP {input.bam} | "
+        " {BCFTOOLS} call -Ob -o {output} --threads {threads} -c"
+
+rule filter_bcf:
+    input:
+        add_ext(OD_VCF, "bcf.gz")
+    output:
+        add_ext(OD_VCF, "di_mono_allelic", "bcf.gz")
+    params:
+        mindepth=lambda wildcards: DEPTHS[wildcards.sample][0],  # 30/3
+        maxdepth=lambda wildcards: DEPTHS[wildcards.sample][1],  # 30*2
+    threads: 2
+    shell: """
+    {BCFTOOLS} view --threads {threads} -i 'strlen(REF)==1 & (strlen(ALT)==1 || ALT=".") &  FMT/DP>={params.mindepth} & FMT/DP<={params.maxdepth}' -M 2 -Ou {input} | \
+    {BCFTOOLS} view --threads {threads} -i '(GT=="het" & FMT/AD[*:0]>={ALLELE_SUP} & FMT/AD[*:1]>={ALLELE_SUP} ) || GT=="hom"' | \
+    {BCFTOOLS} +fill-tags /dev/stdin -Ob -o {output} -- -t AC
+    """
+
+rule gen_fq_mindepthx:
+    input:
+        add_ext(OD_VCF, "di_mono_allelic", "bcf.gz")
+    output:
+        add_ext(OD_PSMCIN, "fq.gz")
+    shell:
+        "{BCFTOOLS} view  {input} | {VCFUTILS} vcf2fq | gzip > {output}"
+
+rule AC_count:
+    input:
+        add_ext(OD_VCF, "di_mono_allelic", "bcf.gz")
+    output:
+        add_ext(OD_VCF, "di_mono_allelic", "AC")
+    params:
+        awk = '{a[$1]++} END {for (allele in a){print allele, a[allele]}}'
+    shell:
+        "{BCFTOOLS} query -f '%INFO/AC\n' {input} | awk '{params.awk}' > {output}"
+
+rule hetero:
+    input:
+        add_ext(OD_VCF, "di_mono_allelic", "AC")
+    output:
+        add_ext(OD_VCF, "di_mono_allelic", "het")
+    run:
+        total = 0
+        with open(input[0], 'r') as fh:
+            for line in fh:
+                (ac, counts) = line.rstrip().split()
+                ac = int(ac) if ac != "." else 0
+                counts = int(counts)
+                total += counts
+                if ac == 1:
+                    het = counts
+        with open(output[0], 'w') as fh:
+            print(wildcards.sample, round(het / float(total), 6), file=fh)
+
+rule merge_hetero:
+    input:
+        expand(add_ext(OD_VCF, "di_mono_allelic", "het", t=str), sample=BAMS.keys()),
+    output:
+        OUTMAIN / "heterozygosity.txt"
+    shell:
+        "cat {input} > {output}"
